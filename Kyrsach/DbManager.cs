@@ -385,8 +385,8 @@ namespace Kyrsach
                 {
                     conn.Open();
                     // Обязательно добавляем image_path, чтобы работали картинки
-                    string sql = @"SELECT id, name, article, price, stock_quantity, color, country, image_path, category_id 
-                                   FROM products WHERE 1=1 ";
+                    string sql = @"SELECT id, name, description, article, manufacturer, price, stock_quantity, color, country, image_path, category_id 
+               FROM products WHERE 1=1 ";
 
                     if (!string.IsNullOrEmpty(searchText))
                         sql += " AND name LIKE @search ";
