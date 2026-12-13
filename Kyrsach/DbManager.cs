@@ -1,12 +1,14 @@
-﻿using MySql.Data.MySqlClient;
+﻿using KyrsachGR.Properties;
+using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Windows.Forms;
-using System.IO;
 using System.Configuration;
-using KyrsachGR.Properties;
+using System.Data;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Windows.Forms;
+using System.Security.Cryptography;
 
 namespace Kyrsach
 {
@@ -790,6 +792,18 @@ namespace Kyrsach
                 MySqlCommand cmd = new MySqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@id", productId);
                 cmd.ExecuteNonQuery();
+            }
+        }
+
+        /// <summary>
+        /// Хеширование пароля с помощью алгоритма SHA256.
+        /// </summary>
+        public static string HashPassword(string password)
+        {
+            using (SHA256 sha256 = SHA256.Create())
+            {
+                byte[] bytes = sha256.ComputeHash(System.Text.Encoding.UTF8.GetBytes(password));
+                return Convert.ToBase64String(bytes);
             }
         }
 
