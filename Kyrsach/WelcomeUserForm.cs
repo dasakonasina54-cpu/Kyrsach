@@ -84,7 +84,7 @@ namespace Kyrsach
             AuthForm auth = new AuthForm();
             this.Hide();           // Скрываем текущую форму
             auth.ShowDialog();     // Показываем авторизацию и ждем
-            this.Close();          // Закрываем текущую форму, когда авторизация завершится
+            this.Close();          // Закрываем текущую форму, когда авторизация завершится.
         }
 
         private void WelcomeUserForm_MouseMove(object sender, MouseEventArgs e)
