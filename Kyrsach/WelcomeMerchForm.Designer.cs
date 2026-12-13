@@ -29,6 +29,7 @@ namespace Kyrsach
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(WelcomeMerchForm));
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -36,6 +37,7 @@ namespace Kyrsach
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
+            this.timerInactivity = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -105,6 +107,11 @@ namespace Kyrsach
             this.button5.UseVisualStyleBackColor = false;
             this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
+            // timerInactivity
+            // 
+            this.timerInactivity.Interval = 30000;
+            this.timerInactivity.Tick += new System.EventHandler(this.timerInactivity_Tick);
+            // 
             // WelcomeMerchForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -130,6 +137,8 @@ namespace Kyrsach
             this.Text = "Главное меню";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WelcomeMerchForm_FormClosing);
             this.Load += new System.EventHandler(this.WelcomeMerchForm_Load);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.WelcomeMerchForm_KeyDown);
+            this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WelcomeMerchForm_MouseMove);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -144,5 +153,6 @@ namespace Kyrsach
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Timer timerInactivity;
     }
 }
