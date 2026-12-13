@@ -29,12 +29,14 @@ namespace Kyrsach
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(WelcomeUserForm));
             this.button4 = new System.Windows.Forms.Button();
             this.button2 = new System.Windows.Forms.Button();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.timerInactivity = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -93,6 +95,11 @@ namespace Kyrsach
             this.label2.TabIndex = 6;
             this.label2.Text = "Ваш статус: \"Продавец\"";
             // 
+            // timerInactivity
+            // 
+            this.timerInactivity.Interval = 30000;
+            this.timerInactivity.Tick += new System.EventHandler(this.timerInactivity_Tick);
+            // 
             // WelcomeUserForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -116,6 +123,8 @@ namespace Kyrsach
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Главное меню";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WelcomeUserForm_FormClosing);
+            this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.WelcomeUserForm_MouseDown);
+            this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.WelcomeUserForm_MouseMove);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -128,5 +137,6 @@ namespace Kyrsach
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Timer timerInactivity;
     }
 }

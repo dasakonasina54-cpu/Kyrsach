@@ -20,6 +20,7 @@ namespace Kyrsach
         public WelcomeUserForm()
         {
             InitializeComponent();
+            timerInactivity.Start();
         }
 
         /// <summary>
@@ -73,6 +74,29 @@ namespace Kyrsach
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void timerInactivity_Tick(object sender, EventArgs e)
+        {
+            timerInactivity.Stop(); // Останавливаем таймер
+
+            // Создаем новую форму авторизации
+            AuthForm auth = new AuthForm();
+            this.Hide();           // Скрываем текущую форму
+            auth.ShowDialog();     // Показываем авторизацию и ждем
+            this.Close();          // Закрываем текущую форму, когда авторизация завершится
+        }
+
+        private void WelcomeUserForm_MouseMove(object sender, MouseEventArgs e)
+        {
+            timerInactivity.Stop();
+            timerInactivity.Start();
+        }
+
+        private void WelcomeUserForm_MouseDown(object sender, MouseEventArgs e)
+        {
+            timerInactivity.Stop();
+            timerInactivity.Start();
         }
     }
 }
