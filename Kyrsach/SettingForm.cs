@@ -68,7 +68,7 @@ namespace Kyrsach
                 }
                 else
                 {
-                    // Для остальных технических ошибок
+                    // Для остальных технических ошибок.
                     MessageBox.Show("Ошибка подключения: " + ex.Message,
                                     "Ошибка",
                                     MessageBoxButtons.OK,
