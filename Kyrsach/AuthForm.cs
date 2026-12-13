@@ -189,7 +189,6 @@ namespace Kyrsach
             // 3 попытка: блокировка 10 сек
             // 4 попытка: капча
             // 5 попытка: блокировка 40 сек
-            // 6 попытка: блокировка 90 сек и т.д.
 
             if (failedAttempts == 2 || failedAttempts == 4)
             {
@@ -202,7 +201,7 @@ namespace Kyrsach
                 // Блокировка на 3-й, 5-й, 6-й и т.д. раз
                 int blockSeconds = 10;
                 if (failedAttempts == 5) blockSeconds = 40;
-                else if (failedAttempts > 5) blockSeconds = 40 * (failedAttempts - 4); // 6-й раз: 80 сек, 7-й: 120 сек...
+                else if (failedAttempts > 5) blockSeconds = 40 * (failedAttempts - 4);
 
                 BlockInterface(blockSeconds);
             }
