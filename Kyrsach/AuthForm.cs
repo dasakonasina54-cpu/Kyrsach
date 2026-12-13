@@ -72,36 +72,57 @@ namespace Kyrsach
             string login = comboBoxLogin.Text.Trim();
             string password = txtPassword.Text;
 
+            // 1. Проверка на пустоту
             if (string.IsNullOrWhiteSpace(login))
             {
                 MessageBox.Show("Введите логин!");
                 return;
             }
 
+            // 2. Проверка длины пароля
             if (password.Length < 4)
             {
                 MessageBox.Show("Пароль должен содержать минимум 4 символа!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtPassword.Focus(); // Ставим курсор обратно в поле пароля
-                return; // Прерываем выполнение, дальше не идем
+                txtPassword.Focus();
+                return;
             }
 
-            // 1. ПРОВЕРКА КАПЧИ (если она видима)
+            // 3. ПРОВЕРКА КАПЧИ (если она видима)
             if (pbCaptcha.Visible)
             {
                 if (txtCaptcha.Text.Trim().ToUpper() != captchaGenerator.Text)
                 {
                     MessageBox.Show("Неверный код с картинки! Попробуйте еще раз.");
                     RefreshCaptcha();
-                    return; // Не увеличиваем счетчик попыток за неверную капчу, просто даем новую
+                    return;
                 }
             }
 
-            // 2. ПРОВЕРКА ЛОГИНА И ПАРОЛЯ
+            // ============================================================
+            // 4. ПРОВЕРКА ВСТРОЕННОЙ УЧЕТНОЙ ЗАПИСИ ADMIN (не из БД)
+            // ============================================================
+            if (login == "admin" && password == "admin")
+            {
+                // Устанавливаем данные для текущего пользователя (заглушка для админа)
+                CurrentUserId = 0;
+                CurrentUserName = "Администратор Системы";
+
+                // Открываем форму администратора
+                WelcomeAdmForm admForm = new WelcomeAdmForm();
+                this.Hide();
+                admForm.ShowDialog();
+                this.Close();
+                return; // Выходим, чтобы не проверять БД дальше
+            }
+
+            // ============================================================
+            // 5. ПРОВЕРКА ОСТАЛЬНЫХ ПОЛЬЗОВАТЕЛЕЙ ЧЕРЕЗ БД
+            // ============================================================
             bool isLoginCorrect = false;
             bool isPasswordCorrect = false;
             string userRole = null;
 
-            // Проверяем в хардкоде
+            // Проверяем в хардкоде (тестовые пользователи)
             if (testUsers.ContainsKey(login))
             {
                 isLoginCorrect = true;
@@ -114,7 +135,7 @@ namespace Kyrsach
             }
             else
             {
-                // Проверяем в БД
+                // Проверяем в БД (метод Authenticate уже хеширует пароль внутри себя)
                 try
                 {
                     string dbRole = DbManager.Authenticate(login, password);
@@ -138,7 +159,7 @@ namespace Kyrsach
                 }
             }
 
-            // 3. ОБРАБОТКА РЕЗУЛЬТАТА
+            // 6. ОБРАБОТКА РЕЗУЛЬТАТА
             if (isLoginCorrect && isPasswordCorrect)
             {
                 // УСПЕХ
