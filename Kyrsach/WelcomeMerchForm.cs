@@ -115,5 +115,11 @@ namespace Kyrsach
             timerInactivity.Stop();
             timerInactivity.Start();
         }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            ProductViewForm viewForm = new ProductViewForm();
+            viewForm.ShowDialog();
+        }
     }
 }

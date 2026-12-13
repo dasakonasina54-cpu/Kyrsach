@@ -91,6 +91,15 @@ namespace Kyrsach.Properties {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на placeholder.png.
+        /// </summary>
+        public static string placeholder {
+            get {
+                return ResourceManager.GetString("placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
         /// </summary>
         public static System.Drawing.Bitmap коп {

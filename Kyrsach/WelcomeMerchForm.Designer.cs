@@ -38,6 +38,7 @@ namespace Kyrsach
             this.button1 = new System.Windows.Forms.Button();
             this.button5 = new System.Windows.Forms.Button();
             this.timerInactivity = new System.Windows.Forms.Timer(this.components);
+            this.button3 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -77,7 +78,7 @@ namespace Kyrsach
             // button2
             // 
             this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.button2.Location = new System.Drawing.Point(36, 276);
+            this.button2.Location = new System.Drawing.Point(36, 325);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(210, 52);
             this.button2.TabIndex = 8;
@@ -88,7 +89,7 @@ namespace Kyrsach
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.button1.Location = new System.Drawing.Point(36, 218);
+            this.button1.Location = new System.Drawing.Point(39, 209);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(210, 52);
             this.button1.TabIndex = 12;
@@ -99,7 +100,7 @@ namespace Kyrsach
             // button5
             // 
             this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.button5.Location = new System.Drawing.Point(36, 160);
+            this.button5.Location = new System.Drawing.Point(39, 151);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(210, 52);
             this.button5.TabIndex = 15;
@@ -112,6 +113,16 @@ namespace Kyrsach
             this.timerInactivity.Interval = 30000;
             this.timerInactivity.Tick += new System.EventHandler(this.timerInactivity_Tick);
             // 
+            // button3
+            // 
+            this.button3.Location = new System.Drawing.Point(39, 267);
+            this.button3.Name = "button3";
+            this.button3.Size = new System.Drawing.Size(210, 52);
+            this.button3.TabIndex = 16;
+            this.button3.Text = "Просмотр товаров (Макет)";
+            this.button3.UseVisualStyleBackColor = true;
+            this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
             // WelcomeMerchForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -120,6 +131,7 @@ namespace Kyrsach
             this.BackgroundImage = global::Kyrsach.Properties.Resources.фон2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(784, 403);
+            this.Controls.Add(this.button3);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.label2);
@@ -154,5 +166,6 @@ namespace Kyrsach
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Timer timerInactivity;
+        private System.Windows.Forms.Button button3;
     }
 }
