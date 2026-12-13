@@ -82,7 +82,8 @@ namespace Kyrsach
 
                     MySqlCommand cmd = new MySqlCommand(sql, conn);
                     cmd.Parameters.AddWithValue("@login", login);
-                    cmd.Parameters.AddWithValue("@pass", password);
+                    // Хешируем введенный пароль и передаем хеш
+                    cmd.Parameters.AddWithValue("@pass", HashPassword(password));
 
                     object result = cmd.ExecuteScalar();
                     return result?.ToString();
