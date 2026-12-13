@@ -21,7 +21,9 @@ namespace Kyrsach
         public WelcomeAdmForm()
         {
             InitializeComponent();
-            
+            timerInactivity.Start();
+
+
         }
 
         /// <summary>
@@ -112,6 +114,30 @@ namespace Kyrsach
                     e.Cancel = true;
                 }
             }
+        }
+
+        private void timerInactivity_Tick(object sender, EventArgs e)
+        {
+            timerInactivity.Stop(); // Останавливаем таймер
+
+            // Создаем новую форму авторизации
+            AuthForm auth = new AuthForm();
+            this.Hide();           // Скрываем текущую форму
+            auth.ShowDialog();     // Показываем авторизацию и ждем
+            this.Close();          // Закрываем текущую форму, когда авторизация завершится
+        }
+
+        private void WelcomeAdmForm_MouseMove(object sender, MouseEventArgs e)
+        {
+            // При движении мыши сбрасываем таймер
+            timerInactivity.Stop();
+            timerInactivity.Start();
+        }
+
+        private void WelcomeAdmForm_KeyDown(object sender, KeyEventArgs e)
+        {
+            timerInactivity.Stop();
+            timerInactivity.Start();
         }
     }
 }
