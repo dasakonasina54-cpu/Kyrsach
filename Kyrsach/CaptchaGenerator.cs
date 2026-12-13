@@ -29,47 +29,68 @@ namespace Kyrsach
         /// <returns>Объект Bitmap с нарисованной капчей</returns>
         public Bitmap Generate(int width = 150, int height = 50)
         {
-            // 1. Генерируем случайный код из 4 символов
             char[] code = new char[4];
             for (int i = 0; i < code.Length; i++)
             {
                 code[i] = Chars[Rnd.Next(Chars.Length)];
             }
             Text = new string(code);
-            // 2. Создаем пустое изображение
+
             Bitmap bmp = new Bitmap(width, height);
             using (Graphics g = Graphics.FromImage(bmp))
             {
                 g.Clear(Color.White);
-                // 3. Рисуем линии-помехи (чтобы затруднить распознавание капчи роботами)
-                for (int i = 0; i < 15; i++)
+
+                // Выбираем случайный стиль помех (всего 5 вариантов)
+                int style = Rnd.Next(1, 6);
+
+                if (style == 1)
                 {
-                    g.DrawLine(new Pen(Color.LightGray, 1),
-                        Rnd.Next(width), Rnd.Next(height),
-                        Rnd.Next(width), Rnd.Next(height));
+                    // Стиль 1: Линии
+                    for (int i = 0; i < 20; i++)
+                        g.DrawLine(new Pen(Color.LightGray, 1), Rnd.Next(width), Rnd.Next(height), Rnd.Next(width), Rnd.Next(height));
                 }
-                // 4. Рисуем точки-помехи (шум)
-                for (int i = 0; i < 100; i++)
+                else if (style == 2)
                 {
-                    bmp.SetPixel(Rnd.Next(width), Rnd.Next(height), Color.Gray);
+                    // Стиль 2: Точки
+                    for (int i = 0; i < 200; i++)
+                        bmp.SetPixel(Rnd.Next(width), Rnd.Next(height), Color.Gray);
                 }
-                // 5. Рисуем символы кода
+                else if (style == 3)
+                {
+                    // Стиль 3: Эллипсы
+                    for (int i = 0; i < 10; i++)
+                        g.DrawEllipse(new Pen(Color.LightBlue, 1), Rnd.Next(width), Rnd.Next(height), Rnd.Next(20), Rnd.Next(20));
+                }
+                else if (style == 4)
+                {
+                    // Стиль 4: Зигзаги (линии с разными углами)
+                    for (int i = 0; i < 10; i++)
+                    {
+                        int x1 = Rnd.Next(width), y1 = Rnd.Next(height);
+                        g.DrawLine(new Pen(Color.LightGreen, 1), x1, y1, x1 + Rnd.Next(-30, 30), y1 + Rnd.Next(-30, 30));
+                    }
+                }
+                else
+                {
+                    // Стиль 5: Текст-шум (мелкие символы на фоне)
+                    for (int i = 0; i < 30; i++)
+                        g.DrawString(Chars[Rnd.Next(Chars.Length)].ToString(), new Font("Arial", 8), Brushes.LightGray, Rnd.Next(width), Rnd.Next(height));
+                }
+
+                // Рисуем сами символы кода
                 for (int i = 0; i < code.Length; i++)
                 {
                     Font font = new Font("Arial", Rnd.Next(16, 22), FontStyle.Bold | FontStyle.Italic);
-
                     float x = 10 + (i * 30) + Rnd.Next(-5, 5);
                     float y = Rnd.Next(5, 15);
-                    // Поворачиваем символ на случайный угол (от -15 до 15 градусов)
                     g.TranslateTransform(x, y);
                     g.RotateTransform(Rnd.Next(-15, 15));
                     g.DrawString(code[i].ToString(), font, Brushes.Black, 0, 0);
-                    // Сбрасываем трансформацию для следующего символа
                     g.ResetTransform();
                 }
             }
-
-            return bmp; // Возвращаем готовую картинку
+            return bmp;
         }
     }
 }
