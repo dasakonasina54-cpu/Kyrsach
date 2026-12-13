@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{3096A567-E27C-4285-829A-820302C55BBF}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>KyrsachGR</RootNamespace>
-    <AssemblyName>KyrsachGR</AssemblyName>
+    <RootNamespace>Kyrsach</RootNamespace>
+    <AssemblyName>Kyrsach</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

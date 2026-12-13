@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NetOffice.VBIDEApi;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,6 +21,8 @@ namespace Kyrsach
         public WelcomeMerchForm()
         {
             InitializeComponent();
+            // Устанавливаем интервал из настроек
+            timerInactivity.Interval = Properties.Settings.Default.timeout * 1000;
             timerInactivity.Start();
         }
 

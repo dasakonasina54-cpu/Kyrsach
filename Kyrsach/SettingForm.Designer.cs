@@ -41,6 +41,8 @@ namespace Kyrsach
             this.txtServer = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.txtTimeout = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // btnSave
@@ -48,7 +50,7 @@ namespace Kyrsach
             this.btnSave.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             this.btnSave.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.btnSave.ForeColor = System.Drawing.Color.Black;
-            this.btnSave.Location = new System.Drawing.Point(246, 361);
+            this.btnSave.Location = new System.Drawing.Point(246, 397);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(130, 56);
             this.btnSave.TabIndex = 40;
@@ -61,7 +63,7 @@ namespace Kyrsach
             this.btnTest.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(128)))));
             this.btnTest.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.btnTest.ForeColor = System.Drawing.Color.Black;
-            this.btnTest.Location = new System.Drawing.Point(14, 361);
+            this.btnTest.Location = new System.Drawing.Point(14, 397);
             this.btnTest.Name = "btnTest";
             this.btnTest.Size = new System.Drawing.Size(130, 56);
             this.btnTest.TabIndex = 39;
@@ -148,13 +150,33 @@ namespace Kyrsach
             this.label6.TabIndex = 30;
             this.label6.Text = "Настройка системы";
             // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.BackColor = System.Drawing.Color.Transparent;
+            this.label1.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.label1.Location = new System.Drawing.Point(15, 351);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(138, 13);
+            this.label1.TabIndex = 41;
+            this.label1.Text = "Время бездействия (сек):";
+            // 
+            // txtTimeout
+            // 
+            this.txtTimeout.Location = new System.Drawing.Point(277, 344);
+            this.txtTimeout.Name = "txtTimeout";
+            this.txtTimeout.Size = new System.Drawing.Size(99, 20);
+            this.txtTimeout.TabIndex = 42;
+            // 
             // SettingForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackgroundImage = global::KyrsachGR.Properties.Resources.фон2;
+            this.BackgroundImage = global::Kyrsach.Properties.Resources.фон2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(403, 450);
+            this.ClientSize = new System.Drawing.Size(403, 477);
+            this.Controls.Add(this.txtTimeout);
+            this.Controls.Add(this.label1);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.btnTest);
             this.Controls.Add(this.txtPassword);
@@ -188,5 +210,7 @@ namespace Kyrsach
         private System.Windows.Forms.TextBox txtServer;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.TextBox txtTimeout;
     }
 }

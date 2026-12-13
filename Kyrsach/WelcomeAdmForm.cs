@@ -1,4 +1,5 @@
-﻿using System;
+﻿using NetOffice.VBIDEApi;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,6 +22,7 @@ namespace Kyrsach
         public WelcomeAdmForm()
         {
             InitializeComponent();
+            timerInactivity.Interval = Properties.Settings.Default.timeout * 1000;
             timerInactivity.Start();
 
 

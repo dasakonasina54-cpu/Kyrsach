@@ -152,7 +152,7 @@ namespace Kyrsach
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Image = global::KyrsachGR.Properties.Resources.коп;
+            this.pictureBox1.Image = global::Kyrsach.Properties.Resources.коп;
             this.pictureBox1.Location = new System.Drawing.Point(64, 9);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(148, 101);
@@ -163,7 +163,7 @@ namespace Kyrsach
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.Transparent;
-            this.button1.BackgroundImage = global::KyrsachGR.Properties.Resources._2;
+            this.button1.BackgroundImage = global::Kyrsach.Properties.Resources._2;
             this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.System;
             this.button1.Font = new System.Drawing.Font("Verdana", 20.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
@@ -194,7 +194,7 @@ namespace Kyrsach
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Azure;
-            this.BackgroundImage = global::KyrsachGR.Properties.Resources.фон2;
+            this.BackgroundImage = global::Kyrsach.Properties.Resources.фон2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(275, 466);
             this.Controls.Add(this.btnShowPassword);

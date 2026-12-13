@@ -91,7 +91,7 @@ namespace Kyrsach
             // pictureBox1
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Image = global::KyrsachGR.Properties.Resources.коп;
+            this.pictureBox1.Image = global::Kyrsach.Properties.Resources.коп;
             this.pictureBox1.Location = new System.Drawing.Point(381, 30);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(387, 389);
@@ -143,7 +143,7 @@ namespace Kyrsach
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Azure;
-            this.BackgroundImage = global::KyrsachGR.Properties.Resources.фон2;
+            this.BackgroundImage = global::Kyrsach.Properties.Resources.фон2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(794, 456);
             this.Controls.Add(this.button1);

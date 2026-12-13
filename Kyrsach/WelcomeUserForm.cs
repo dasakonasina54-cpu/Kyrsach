@@ -20,6 +20,7 @@ namespace Kyrsach
         public WelcomeUserForm()
         {
             InitializeComponent();
+            timerInactivity.Interval = Properties.Settings.Default.timeout * 1000;
             timerInactivity.Start();
         }
 

@@ -1,14 +1,15 @@
-﻿using System;
+﻿using MySql.Data.MySqlClient;
+using NetOffice.VBIDEApi;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Configuration;
 using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Configuration;
 using System.Windows.Forms;
-using MySql.Data.MySqlClient;
 
 namespace Kyrsach
 {
@@ -22,6 +23,7 @@ namespace Kyrsach
         public SettingForm()
         {
             InitializeComponent();
+
         }
 
         /// <summary>
@@ -35,6 +37,8 @@ namespace Kyrsach
             txtDatabase.Text = currentConfig.AppSettings.Settings["database"].Value;
             txtUser.Text = currentConfig.AppSettings.Settings["uid"].Value;
             txtPassword.Text = currentConfig.AppSettings.Settings["pwd"].Value;
+
+            txtTimeout.Text = Properties.Settings.Default.timeout.ToString();
         }
 
         /// <summary>
@@ -91,7 +95,10 @@ namespace Kyrsach
                 Properties.Settings.Default.uid = txtUser.Text;
                 Properties.Settings.Default.pwd = txtPassword.Text;
 
-                // Сохраняем на диск
+                // Сохраняем таймаут
+                Properties.Settings.Default.timeout = Convert.ToInt32(txtTimeout.Text);
+
+                // Сохраняем все настройки на диск
                 Properties.Settings.Default.Save();
 
                 MessageBox.Show("Настройки сохранены! Перезапустите программу.", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);

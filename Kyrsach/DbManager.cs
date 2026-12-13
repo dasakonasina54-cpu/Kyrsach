@@ -1,14 +1,11 @@
-﻿using KyrsachGR.Properties;
-using MySql.Data.MySqlClient;
+﻿using MySql.Data.MySqlClient;
+using NetOffice.VBIDEApi;
 using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data;
-using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Windows.Forms;
-using System.Security.Cryptography;
 
 namespace Kyrsach
 {
@@ -635,7 +632,7 @@ namespace Kyrsach
             if (string.IsNullOrEmpty(sourcePath) || !System.IO.File.Exists(sourcePath))
                 return "";
 
-            string imagesFolder = System.IO.Path.Combine(Application.StartupPath, "Images");
+            string imagesFolder = System.IO.Path.Combine(System.Windows.Forms.Application.StartupPath, "Images");
             if (!System.IO.Directory.Exists(imagesFolder))
                 System.IO.Directory.CreateDirectory(imagesFolder);
 
