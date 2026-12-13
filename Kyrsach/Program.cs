@@ -30,7 +30,7 @@ namespace Kyrsach
             }
             catch (MySqlException ex)
             {
-                // Если ошибка "Unknown database" (БД не существует) - предлагаем создать
+                // Если ошибка "Unknown database" (БД не существует)-предлагаем создать
                 if (ex.Number == 1049)
                 {
                     if (MessageBox.Show("База данных не найдена. Создать её?", "Ошибка", MessageBoxButtons.YesNo) == DialogResult.Yes)
