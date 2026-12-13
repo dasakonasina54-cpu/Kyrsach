@@ -375,10 +375,9 @@ namespace Kyrsach
             // Если пароль скрыт звездочками, то показываем его
             if (txtPassword.PasswordChar == '*')
             {
-                txtPassword.PasswordChar = '\0'; // '\0' означает, что маска отключена
-                btnShowPassword.Text = "🙈"; // Меняем иконку на "обезьянку" 
+                txtPassword.PasswordChar = '\0'; // Отключаем маску
+                btnShowPassword.Text = "🙈"; // Меняем иконку
             }
-            // Иначе снова скрываем
             else
             {
                 txtPassword.PasswordChar = '*';
