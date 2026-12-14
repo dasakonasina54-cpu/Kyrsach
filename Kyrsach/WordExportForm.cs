@@ -336,5 +336,49 @@ namespace Kyrsach
             }
             catch (Exception ex) { MessageBox.Show("Ошибка Word: " + ex.Message); }
         }
+
+        // Генерация акта о списании товаров
+        public void GenerateWriteOffAct(int productId, int qty, string reason, decimal totalCost)
+        {
+            try
+            {
+                // Получаем данные товара
+                DataTable dt = DbManager.GetProductById(productId);
+                string productName = dt.Rows[0]["name"].ToString();
+
+                string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), $"Акт_списания_{DateTime.Now:yyyyMMdd}.docx");
+
+                Word.Application wordApp = new Word.Application();
+                wordApp.Visible = false;
+                Word.Document doc = wordApp.Documents.Add();
+
+                // Заголовок
+                Word.Paragraph pTitle = doc.Paragraphs.Add();
+                pTitle.Range.Text = "АКТ О СПИСАНИИ ТОВАРОВ";
+                pTitle.Range.Font.Size = 20;
+                pTitle.Range.Font.Bold = 1;
+                pTitle.Alignment = Word.WdParagraphAlignment.wdAlignParagraphCenter;
+                pTitle.Range.InsertParagraphAfter();
+
+                // Инфо
+                Word.Paragraph pInfo = doc.Paragraphs.Add();
+                pInfo.Range.Text = $"Дата: {DateTime.Now:dd.MM.yyyy}\nСотрудник: {AuthForm.CurrentUserName}\n\nСписан товар: {productName}\nКоличество: {qty} шт.\nПричина: {reason}\nОбщая сумма списания: {totalCost:C}";
+                pInfo.Range.Font.Size = 14;
+                pInfo.Range.InsertParagraphAfter();
+
+                // Подпись
+                Word.Paragraph pSign = doc.Paragraphs.Add();
+                pSign.Range.Text = "\n\nПодпись ответственного лица: ____________________";
+                pSign.Range.Font.Size = 12;
+                pSign.Alignment = Word.WdParagraphAlignment.wdAlignParagraphRight;
+
+                doc.SaveAs2(filePath);
+                doc.Close();
+                wordApp.Quit();
+
+                System.Diagnostics.Process.Start(filePath);
+            }
+            catch (Exception ex) { MessageBox.Show("Ошибка Word: " + ex.Message); }
+        }
     }
 }

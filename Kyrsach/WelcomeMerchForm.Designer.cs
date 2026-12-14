@@ -39,6 +39,7 @@ namespace Kyrsach
             this.button5 = new System.Windows.Forms.Button();
             this.timerInactivity = new System.Windows.Forms.Timer(this.components);
             this.button3 = new System.Windows.Forms.Button();
+            this.btnWriteOffForm = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -78,7 +79,7 @@ namespace Kyrsach
             // button2
             // 
             this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.button2.Location = new System.Drawing.Point(36, 325);
+            this.button2.Location = new System.Drawing.Point(55, 377);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(210, 52);
             this.button2.TabIndex = 8;
@@ -89,7 +90,7 @@ namespace Kyrsach
             // button1
             // 
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.button1.Location = new System.Drawing.Point(39, 209);
+            this.button1.Location = new System.Drawing.Point(55, 204);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(210, 52);
             this.button1.TabIndex = 12;
@@ -100,7 +101,7 @@ namespace Kyrsach
             // button5
             // 
             this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.button5.Location = new System.Drawing.Point(39, 151);
+            this.button5.Location = new System.Drawing.Point(55, 146);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(210, 52);
             this.button5.TabIndex = 15;
@@ -116,13 +117,24 @@ namespace Kyrsach
             // button3
             // 
             this.button3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
-            this.button3.Location = new System.Drawing.Point(39, 267);
+            this.button3.Location = new System.Drawing.Point(55, 262);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(210, 52);
             this.button3.TabIndex = 16;
             this.button3.Text = "Просмотр товаров (Макет)";
             this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
+            // 
+            // btnWriteOffForm
+            // 
+            this.btnWriteOffForm.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
+            this.btnWriteOffForm.Location = new System.Drawing.Point(55, 320);
+            this.btnWriteOffForm.Name = "btnWriteOffForm";
+            this.btnWriteOffForm.Size = new System.Drawing.Size(210, 52);
+            this.btnWriteOffForm.TabIndex = 17;
+            this.btnWriteOffForm.Text = "Списание товара";
+            this.btnWriteOffForm.UseVisualStyleBackColor = false;
+            this.btnWriteOffForm.Click += new System.EventHandler(this.btnWriteOffForm_Click);
             // 
             // WelcomeMerchForm
             // 
@@ -131,7 +143,8 @@ namespace Kyrsach
             this.BackColor = System.Drawing.Color.Azure;
             this.BackgroundImage = global::Kyrsach.Properties.Resources.фон2;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(784, 403);
+            this.ClientSize = new System.Drawing.Size(784, 438);
+            this.Controls.Add(this.btnWriteOffForm);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.button1);
@@ -168,5 +181,6 @@ namespace Kyrsach
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Timer timerInactivity;
         private System.Windows.Forms.Button button3;
+        private System.Windows.Forms.Button btnWriteOffForm;
     }
 }

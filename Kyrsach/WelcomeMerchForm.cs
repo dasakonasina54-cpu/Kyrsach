@@ -121,5 +121,11 @@ namespace Kyrsach
             ProductViewForm viewForm = new ProductViewForm();
             viewForm.ShowDialog();
         }
+
+        private void btnWriteOffForm_Click(object sender, EventArgs e)
+        {
+            WriteOffForm writeOff = new WriteOffForm();
+            writeOff.ShowDialog();
+        }
     }
 }
