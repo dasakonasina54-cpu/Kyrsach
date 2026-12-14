@@ -805,5 +805,22 @@ namespace Kyrsach
             }
         }
 
+        // Запись акта списания в БД
+        public static void AddWriteOff(int userId, int productId, int quantity, string reason, decimal totalCost)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connStr))
+            {
+                conn.Open();
+                string sql = "INSERT INTO write_offs (user_id, product_id, quantity, reason, total_cost) VALUES (@uid, @pid, @qty, @reason, @cost)";
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@uid", userId);
+                cmd.Parameters.AddWithValue("@pid", productId);
+                cmd.Parameters.AddWithValue("@qty", quantity);
+                cmd.Parameters.AddWithValue("@reason", reason);
+                cmd.Parameters.AddWithValue("@cost", totalCost);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
     }
 }
