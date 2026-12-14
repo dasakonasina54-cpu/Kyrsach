@@ -74,7 +74,8 @@
             this.txtFullName.Name = "txtFullName";
             this.txtFullName.Size = new System.Drawing.Size(241, 23);
             this.txtFullName.TabIndex = 4;
-            this.txtFullName.TextChanged += new System.EventHandler(this.txtFullName_TextChanged);
+           // this.txtFullName.TextChanged += new System.EventHandler(this.txtFullName_TextChanged);
+            this.txtFullName.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtFullName_KeyPress);
             // 
             // txtEmail
             // 
@@ -152,7 +153,7 @@
             this.lblRole.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.lblRole.Location = new System.Drawing.Point(17, 235);
             this.lblRole.Name = "lblRole";
-            this.lblRole.Size = new System.Drawing.Size(39, 16);
+            this.lblRole.Size = new System.Drawing.Size(38, 16);
             this.lblRole.TabIndex = 20;
             this.lblRole.Text = "Роль";
             // 
@@ -163,7 +164,7 @@
             this.lblPassword.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.lblPassword.Location = new System.Drawing.Point(18, 195);
             this.lblPassword.Name = "lblPassword";
-            this.lblPassword.Size = new System.Drawing.Size(56, 16);
+            this.lblPassword.Size = new System.Drawing.Size(55, 16);
             this.lblPassword.TabIndex = 19;
             this.lblPassword.Text = "Пароль";
             // 
@@ -174,7 +175,7 @@
             this.lblPhone.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.lblPhone.Location = new System.Drawing.Point(18, 95);
             this.lblPhone.Name = "lblPhone";
-            this.lblPhone.Size = new System.Drawing.Size(68, 16);
+            this.lblPhone.Size = new System.Drawing.Size(67, 16);
             this.lblPhone.TabIndex = 18;
             this.lblPhone.Text = "Телефон";
             // 
@@ -185,7 +186,7 @@
             this.lblEmail.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.lblEmail.Location = new System.Drawing.Point(18, 130);
             this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Size = new System.Drawing.Size(41, 16);
+            this.lblEmail.Size = new System.Drawing.Size(40, 16);
             this.lblEmail.TabIndex = 17;
             this.lblEmail.Text = "Email";
             // 
@@ -196,7 +197,7 @@
             this.lblFullName.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.lblFullName.Location = new System.Drawing.Point(18, 56);
             this.lblFullName.Name = "lblFullName";
-            this.lblFullName.Size = new System.Drawing.Size(38, 16);
+            this.lblFullName.Size = new System.Drawing.Size(37, 16);
             this.lblFullName.TabIndex = 16;
             this.lblFullName.Text = "ФИО";
             // 
@@ -207,7 +208,7 @@
             this.lblLogin.Font = new System.Drawing.Font("Verdana", 9.75F);
             this.lblLogin.Location = new System.Drawing.Point(18, 164);
             this.lblLogin.Name = "lblLogin";
-            this.lblLogin.Size = new System.Drawing.Size(48, 16);
+            this.lblLogin.Size = new System.Drawing.Size(47, 16);
             this.lblLogin.TabIndex = 15;
             this.lblLogin.Text = "Логин";
             // 

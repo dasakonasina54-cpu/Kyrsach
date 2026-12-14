@@ -128,8 +128,13 @@ namespace Kyrsach
 
         private void button15_Click(object sender, EventArgs e)  // Изменить
         {
-            if (dgvCountry.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(txtCountryName.Text)) return;
-            try { int id = Convert.ToInt32(dgvCountry.SelectedRows[0].Cells["id"].Value); DbManager.UpdateReferenceItem("countries", "id", id, "name", txtCountryName.Text); LoadDataForTab(tpCountry); }
+            if (dataGridView1.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(textBox1.Text)) return;
+            try
+            {
+                int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
+                DbManager.UpdateReferenceItem("material", "id", id, "name", textBox1.Text);
+                LoadDataForTab(tpMaterial);
+            }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
@@ -165,7 +170,12 @@ namespace Kyrsach
         private void button5_Click(object sender, EventArgs e) // Изменить
         {
             if (dataGridView1.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(textBox1.Text)) return;
-            try { int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value); DbManager.UpdateReferenceItem("material", "id", id, "name", textBox1.Text); LoadDataForTab(tpMaterial); }
+            try
+            {
+                int id = Convert.ToInt32(dataGridView1.SelectedRows[0].Cells["id"].Value);
+                DbManager.UpdateReferenceItem("material", "id", id, "name", textBox1.Text);
+                LoadDataForTab(tpMaterial);
+            }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
@@ -201,7 +211,12 @@ namespace Kyrsach
         private void button8_Click(object sender, EventArgs e) // Изменить
         {
             if (dataGridView2.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(textBox3.Text)) return;
-            try { int id = Convert.ToInt32(dataGridView2.SelectedRows[0].Cells["categ_id"].Value); DbManager.UpdateReferenceItem("categories", "categ_id", id, "name", textBox3.Text, "descript", textBox4.Text); LoadDataForTab(tpCategory); }
+            try
+            {
+                int id = Convert.ToInt32(dataGridView2.SelectedRows[0].Cells["categ_id"].Value);
+                DbManager.UpdateReferenceItem("categories", "categ_id", id, "name", textBox3.Text, "descript", textBox2.Text);
+                LoadDataForTab(tpCategory);
+            }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
         
@@ -292,7 +307,12 @@ namespace Kyrsach
         private void button8_Click_1(object sender, EventArgs e)
         {
             if (dataGridView2.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(textBox3.Text)) return;
-            try { int id = Convert.ToInt32(dataGridView2.SelectedRows[0].Cells["categ_id"].Value); DbManager.UpdateReferenceItem("categories", "categ_id", id, "name", textBox3.Text, "descript", textBox2.Text); LoadDataForTab(tpCategory); }
+            try
+            {
+                int id = Convert.ToInt32(dataGridView2.SelectedRows[0].Cells["categ_id"].Value);
+                DbManager.UpdateReferenceItem("categories", "categ_id", id, "name", textBox3.Text, "descript", textBox4.Text);
+                LoadDataForTab(tpCategory);
+            }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
         
@@ -314,7 +334,12 @@ namespace Kyrsach
         private void button11_Click(object sender, EventArgs e) // Изменить
         {
             if (dataGridView3.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(textBox4.Text)) return;
-            try { int id = Convert.ToInt32(dataGridView3.SelectedRows[0].Cells["id"].Value); DbManager.UpdateReferenceItem("colors", "id", id, "name", textBox4.Text); LoadDataForTab(tpColor); }
+            try
+            {
+                int id = Convert.ToInt32(dataGridView3.SelectedRows[0].Cells["id"].Value);
+                DbManager.UpdateReferenceItem("colors", "id", id, "name", textBox4.Text);
+                LoadDataForTab(tpColor);
+            }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
 
@@ -350,7 +375,12 @@ namespace Kyrsach
         private void button14_Click(object sender, EventArgs e) // Изменить
         {
             if (dataGridView4.SelectedRows.Count == 0 || string.IsNullOrWhiteSpace(textBox5.Text)) return;
-            try { int id = Convert.ToInt32(dataGridView4.SelectedRows[0].Cells["id"].Value); DbManager.UpdateReferenceItem("patterns", "id", id, "name", textBox5.Text); LoadDataForTab(tpPattern); }
+            try
+            {
+                int id = Convert.ToInt32(dataGridView4.SelectedRows[0].Cells["id"].Value);
+                DbManager.UpdateReferenceItem("patterns", "id", id, "name", textBox5.Text);
+                LoadDataForTab(tpPattern);
+            }
             catch (Exception ex) { MessageBox.Show(ex.Message); }
         }
     }

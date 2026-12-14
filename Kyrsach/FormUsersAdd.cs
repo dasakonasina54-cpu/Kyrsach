@@ -138,8 +138,9 @@ namespace Kyrsach
         /// </summary>
         private void txtFullName_KeyPress(object sender, KeyPressEventArgs e)
         {
-            // Разрешаем только русские буквы, пробел, дефис и Backspace
-            if (!(e.KeyChar >= 'А' && e.KeyChar <= 'я') && e.KeyChar != ' ' && e.KeyChar != '-' && !char.IsControl(e.KeyChar))
+            // Разрешаем только цифры, знак +, скобки, дефис, пробел и Backspace
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != '+' && e.KeyChar != '(' && e.KeyChar != ')'
+                && e.KeyChar != '-' && e.KeyChar != ' ' && !char.IsControl(e.KeyChar))
             {
                 e.Handled = true;
             }

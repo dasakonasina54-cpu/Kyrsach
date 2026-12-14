@@ -147,10 +147,10 @@ namespace Kyrsach
             txtLogin.SelectionStart = cursorPos;
         }
 
-        private void txtFullName_TextChanged(object sender, EventArgs e)
-        {
-
-        }
+        //private void txtFullName_TextChanged(object sender, EventArgs e)
+        //{
+            
+        //}
 
         private void txtPassword_TextChanged(object sender, EventArgs e)
         {
@@ -167,6 +167,15 @@ namespace Kyrsach
         {
             // Разрешаем только русские буквы, пробел, дефис и Backspace
             if (!(e.KeyChar >= 'А' && e.KeyChar <= 'я') && e.KeyChar != ' ' && e.KeyChar != '-' && !char.IsControl(e.KeyChar))
+            {
+                e.Handled = true;
+            }
+        }
+
+        private void txtFullName_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != '+' && e.KeyChar != '(' && e.KeyChar != ')'
+        && e.KeyChar != '-' && e.KeyChar != ' ' && !char.IsControl(e.KeyChar))
             {
                 e.Handled = true;
             }
