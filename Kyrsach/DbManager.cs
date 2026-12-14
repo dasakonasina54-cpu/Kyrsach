@@ -822,5 +822,18 @@ namespace Kyrsach
             }
         }
 
+        public static void UpdateStock(int productId, int changeQty)
+        {
+            using (MySqlConnection conn = new MySqlConnection(connStr))
+            {
+                conn.Open();
+                string sql = "UPDATE products SET stock_quantity = stock_quantity + @change WHERE id = @id";
+                MySqlCommand cmd = new MySqlCommand(sql, conn);
+                cmd.Parameters.AddWithValue("@change", changeQty); // -qty для списания
+                cmd.Parameters.AddWithValue("@id", productId);
+                cmd.ExecuteNonQuery();
+            }
+        }
+
     }
 }

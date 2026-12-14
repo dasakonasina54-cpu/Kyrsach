@@ -71,6 +71,7 @@
             this.btnWriteOff.TabIndex = 3;
             this.btnWriteOff.Text = "Списать";
             this.btnWriteOff.UseVisualStyleBackColor = true;
+            this.btnWriteOff.Click += new System.EventHandler(this.btnWriteOff_Click);
             // 
             // label1
             // 
